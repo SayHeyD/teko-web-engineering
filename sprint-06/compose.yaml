@@ -1,0 +1,14 @@
+services:
+  frontend:
+    build: ./frontend/
+    ports:
+      - "127.0.0.1:8866:80"
+    volumes:
+      - ./www/:/var/www/html/
+    depends_on:
+      - app
+
+  app:
+    build: ./app/
+    ports:
+      - "127.0.0.1:8080:8080"
