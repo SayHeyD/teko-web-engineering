@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+    <!--
+        Application-scoped data source for the MySQL database "vibe" (REQ 0022 - 0024).
+        The host "db" is the MySQL service of compose.yaml; the database is additionally published
+        on localhost:3306 for development. When deploying to a GlassFish running directly on the host,
+        replace "db" with "localhost".
+    -->
+    <data-source>
+        <name>java:app/jdbc/vibe</name>
+        <class-name>com.mysql.cj.jdbc.MysqlDataSource</class-name>
+        <url>jdbc:mysql://db:3306/vibe?allowPublicKeyRetrieval=true&amp;useSSL=false&amp;characterEncoding=UTF-8</url>
+        <user>root</user>
+        <password>root</password>
+        <initial-pool-size>1</initial-pool-size>
+        <max-pool-size>10</max-pool-size>
+    </data-source>
+</web-app>

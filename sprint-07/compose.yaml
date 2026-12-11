@@ -1,0 +1,37 @@
+services:
+  frontend:
+    build: ./frontend/
+    ports:
+      - "127.0.0.1:8866:80"
+    volumes:
+      - ./www/:/var/www/html/
+    depends_on:
+      - app
+
+  app:
+    build: ./app/
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mysql:9.5.0
+    ports:
+      - "127.0.0.1:3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: vibe
+    volumes:
+      # Scripts in this directory create and fill the tables on the first start
+      - ./db/init/:/docker-entrypoint-initdb.d/:ro
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  db-data:

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <!-- JPA persistence unit (REQ 0025) backed by the data source defined in WEB-INF/web.xml -->
+    <persistence-unit name="vibe" transaction-type="JTA">
+        <jta-data-source>java:app/jdbc/vibe</jta-data-source>
+        <class>ch.teko.vibe.entity.StatisticEntity</class>
+        <class>ch.teko.vibe.entity.CategoryEntity</class>
+        <class>ch.teko.vibe.entity.MeasurementEntity</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+        <properties>
+            <!-- Tables are created by db/init/*.sql, JPA must not touch the schema -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="none"/>
+        </properties>
+    </persistence-unit>
+</persistence>

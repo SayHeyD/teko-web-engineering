@@ -12,3 +12,4 @@ Contains all assignments for the Web Engineering Module (WEE) at the TEKO HF
 * [Sprint 04](/sprint-04)
 * [Sprint 05](/sprint-05)
 * [Sprint 06](/sprint-06)
+* [Sprint 07](/sprint-07)
