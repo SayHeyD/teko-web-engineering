@@ -1,0 +1,32 @@
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-5">
+    <div class="card card-social border-0 shadow-sm">
+      <div class="card-body p-4 p-md-5">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold text-primary mb-2">Login</h2>
+          <p class="text-muted mb-0">Log in to see the BMI statistics and categories and to save your measurements.</p>
+        </div>
+
+        <div id="login-notice" aria-live="polite"></div>
+
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label for="login-name" class="form-label fw-semibold">Login</label>
+            <input type="text" class="form-control form-control-lg" id="login-name" name="login" maxlength="50" autocomplete="username" required autofocus>
+          </div>
+
+          <div class="mb-4">
+            <label for="login-password" class="form-label fw-semibold">Password</label>
+            <input type="password" class="form-control form-control-lg" id="login-password" name="password" maxlength="128" autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" class="btn btn-vibe btn-lg w-100 shadow-sm">Log in</button>
+        </form>
+
+        <div id="login-status" class="mt-3" aria-live="polite"></div>
+
+        <p class="text-center text-muted mt-4 mb-0">No account yet? <a href="/vibe/register">Register</a></p>
+      </div>
+    </div>
+  </div>
+</div>
